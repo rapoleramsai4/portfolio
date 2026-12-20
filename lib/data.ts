@@ -38,31 +38,21 @@ export type ExperienceItem = {
 
 export const experience: ExperienceItem[] = [
   {
-    role: "AI Developer",
-    timeline: "June 2026 — Present",
-    location: "Hyderabad, India",
-    isInternship: false,
-    company: { name: "GaurData" },
-    bullets: [
-      "Designed and built high performance MCP endpoints and OpenAI compatible Chat APIs, exposing governed semantic data contracts as callable tools with sub second execution latency over analytical data stores.",
-      "Developed tool orchestration pipelines for ReAct agents, integrating hybrid semantic search and JSON Schema validation to eliminate fan out joins and chasm traps in LLM generated queries.",
-    ],
-  },
-  {
     role: "Software Developer",
-    timeline: "May 2024 — June 2026",
+    timeline: "May 2024 — Present",
     location: "Hyderabad, India",
     isInternship: false,
     company: { name: "Factly Media and Research", url: "https://factly.in" },
     bullets: [
-      "Built GoPie, a full stack multi dataset SQL agent platform using React.js, FastAPI featuring a natural language to SQL (NL2SQL) engine with semantic schema search via Qdrant, and support for DuckDB and ClickHouse OLAP backends.",
-      "Built a LangGraph / LangChain based workflow engine that orchestrates multi step chat reasoning, tool execution, semantic search, and SQL generation.",
-      "Established CI/CD pipelines for GenAI models using ArgoCD and GitOps.",
-      "Integrated semantic search with Qdrant vector embeddings for dataset schema retrieval, enabling contextual AI responses and accurate schema aware query generation.",
+      "Engineered GoPie, a full stack multi dataset analytical platform using React.js, Python FastAPI featuring a natural language to SQL (NL2SQL) engine with semantic schema search via Qdrant, and support for DuckDB and ClickHouse OLAP backends, executing analytical queries for over 3M row datasets across 50+ analytical stores.",
+      "Designed and built high performance MCP endpoints and OpenAI compatible Chat APIs, exposing governed semantic data contracts as callable tools with sub second execution latency over analytical data stores.",
+      "Architected a LangGraph/LangChain workflow engine powering ReAct agents with multi step reasoning, tool execution, enforcing JSON Schema validation to prevent fan out joins and chasm traps in LLM generated SQL queries.",
+      "Established CI/CD pipelines for GenAI models using ArgoCD and GitOps and reinforced reliability with DSPy optimized regression evaluations tracked in LangSmith.",
+      "Architected a hybrid schema retrieval engine in Qdrant pairing OpenAI dense embeddings with SPLADE sparse vectors via Reciprocal Rank Fusion (RRF), achieving sub 50ms vector lookups, eliminating retrieval misses, and enabling accurate schema aware SQL generation.",
       "Deployed LangSmith for end to end LLM observability, tracking multi turn reasoning traces, agent latency bottlenecks, token consumption, and tool call accuracy across the system.",
       "Implemented multi tenancy support with organization/user context propagation throughout agent workflows, enabling secure isolation and audit trails for enterprise deployments.",
-      "Integrated FastEmbed and Model2Vec alongside cloud models to provide ultra fast, low latency schema embeddings, significantly cutting token costs and indexing latency.",
-      "Implemented autonomous error recovery and self healing loops that feed database execution errors back into the LLM context to iteratively refine and self correct invalid SQL queries.",
+      "Cut schema indexing token costs by 70% and embedding latency to 20ms using local ONNX accelerated FastEmbed and Model2Vec, saving 80%+ prompt tokens via adaptive 1,000 row context truncation.",
+      "Achieved 91.7% SQL execution accuracy (8.79/10 benchmark score) on a 48 case golden evaluation suite by building an autonomous retry self healing loop that reflects database syntax errors into LLM context.",
       "Integrated Zitadel and Better Auth across enterprise applications, developing complete authentication/authorization flows with custom UI screens for login, registration, MFA, password recovery, and role based access, reducing user onboarding friction by 50% through intuitive UI flows, supporting seamless migration of 5,000+ users with zero downtime or security incidents.",
     ],
   },
@@ -76,8 +66,10 @@ export const experience: ExperienceItem[] = [
       url: "https://www.tcs.com",
     },
     bullets: [
-      "Led development of metered AI usage billing for an enterprise SaaS platform by tracking PostgreSQL query execution metrics, syncing usage events, enabling accurate per organization LLM and OLAP consumption billing.",
-      "Architected an enterprise grade Retrieval Augmented Generation (RAG) platform, orchestrating LangChain, Azure OpenAI, and Redis Enterprise vector search (HNSW) to deliver sub second semantic retrieval across organizational knowledge bases.",
+      "Architected an end to end enterprise RAG platform using Azure OpenAI and LangChain, incorporating contextual query rephrasing, intent classification, and structured JSON output parsing to achieve a 92% response confidence score.",
+      "Engineered a high throughput hybrid vector search engine using Redis with HNSW indexing over 1,536 dimensional Ada embeddings and FlashRank re ranking, delivering sub second retrieval (under 200ms p95 latency) and boosting top-k retrieval precision by 30%.",
+      "Implemented robust input validation and runtime guardrails using Pydantic models and OpenAI token limit managers, preventing malformed requests, mitigating prompt overflow errors, and reducing API bad request (4xx) failure rates by 95%.",
+      "Engineered a Kubernetes CronJob syncing analytics microsecond query history and storage metrics every 15 minutes to Polar.sh, automating enterprise per organisation, usage based and metered billing.",
       "Implemented 600+ end to end test cases in Playwright, standardizing testing and significantly reducing production defects.",
     ],
   },
@@ -99,9 +91,13 @@ export const skills: SkillGroup[] = [
       "RAG",
       "LLM Integrations",
       "LangSmith",
+      "DSPy",
       "FastEmbed",
       "Model2Vec",
       "OpenAI Embeddings",
+      "Azure OpenAI",
+      "SPLADE",
+      "FlashRank",
       "Prompt Engineering",
       "Qdrant",
     ],
@@ -115,6 +111,7 @@ export const skills: SkillGroup[] = [
     items: [
       "FAST API",
       "Django",
+      "Pydantic",
       "Spring Boot",
       "REST API",
       "Server-Sent Events (SSE)",
@@ -176,7 +173,7 @@ export const education: EducationItem[] = [
     affiliation: "Affiliated to JNTU(H)",
     location: "Hyderabad, Telangana",
     timeline: "Aug 2019 — March 2023",
-    grade: "GPA 8.6 / 10",
+    grade: "GPA 8.2 / 10",
   },
 ];
 
@@ -189,6 +186,11 @@ export type CredentialItem = {
 };
 
 export const certificationsAndPublications: CredentialItem[] = [
+  {
+    title: "Anthropic Claude Certified Architect - Foundations",
+    type: "Certification",
+    organization: "Anthropic",
+  },
   {
     title: "Oracle Cloud Infrastructure 2025 Certified Generative AI Professional",
     type: "Certification",
