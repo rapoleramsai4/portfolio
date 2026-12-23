@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
@@ -10,6 +10,74 @@ import { navLinks, profile } from "@/lib/data";
 export function Navbar() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [activeHref, setActiveHref] = useState("/");
+
+  useEffect(() => {
+    if (pathname !== "/") return;
+
+    const sectionIds = navLinks
+      .filter((link) => link.href.startsWith("#"))
+      .map((link) => link.href.slice(1));
+
+    const updateActiveSection = () => {
+      const headerHeight = 64;
+      const triggerOffset = Math.min(
+        360,
+        Math.max(headerHeight + 40, window.innerHeight * 0.3),
+      );
+      const sections = sectionIds
+        .map((id) => ({ id, el: document.getElementById(id) }))
+        .filter((item): item is { id: string; el: HTMLElement } => item.el !== null);
+
+      if (sections.length === 0) {
+        setActiveHref("/");
+        return;
+      }
+
+      const nearBottom =
+        window.scrollY > 0 &&
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 2;
+
+      let current = "/";
+
+      if (nearBottom) {
+        current = `#${sections[sections.length - 1].id}`;
+      } else {
+        for (const { id, el } of sections) {
+          if (el.getBoundingClientRect().top <= triggerOffset) {
+            current = `#${id}`;
+          }
+        }
+      }
+
+      setActiveHref((prev) => (prev === current ? prev : current));
+    };
+
+    let rafId: number | null = null;
+    const scheduleUpdate = () => {
+      if (rafId !== null) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = null;
+        updateActiveSection();
+      });
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    window.addEventListener("hashchange", scheduleUpdate);
+
+    return () => {
+      if (rafId !== null) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+      window.removeEventListener("hashchange", scheduleUpdate);
+    };
+  }, [pathname]);
+
+  const isActive = (href: string) =>
+    pathname === "/" ? activeHref === href : pathname === href;
 
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
@@ -24,7 +92,7 @@ export function Navbar() {
 
         <div className="hidden items-center gap-8 md:flex">
           {navLinks.map((link) => {
-            const active = pathname === link.href;
+            const active = isActive(link.href);
             return (
               <Link
                 key={link.href}
@@ -65,7 +133,7 @@ export function Navbar() {
         <div className="border-t border-border bg-background px-6 py-4 md:hidden">
           <div className="flex flex-col gap-4">
             {navLinks.map((link) => {
-              const active = pathname === link.href;
+              const active = isActive(link.href);
               return (
                 <Link
                   key={link.href}
